@@ -1,0 +1,12 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(keel)
+find_dependency(keel_compress)
+find_dependency(keel_imagefile)
+
+include("${CMAKE_CURRENT_LIST_DIR}/keel_dicomTargets.cmake")
+if(NOT TARGET keel::dicom AND TARGET keel::keel_dicom)
+    add_library(keel::dicom ALIAS keel::keel_dicom)
+endif()
+check_required_components(keel_dicom)
