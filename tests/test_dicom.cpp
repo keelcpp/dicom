@@ -445,7 +445,7 @@ void test_file_roundtrip() {
     TEST_CHECK(tmp_res.is_ok());
     if (tmp_res.is_err()) return;
     TempFile tf = keel::move(tmp_res.value());
-    (void)tf.file.close();
+    keel::discard(tf.file.close());
 
     PixelBuffer pb;
     pb.rows = 3u;
@@ -483,7 +483,7 @@ void test_file_roundtrip() {
         }
     }
 
-    (void)fs_remove(tf.path.as_ref());
+    keel::discard(fs_remove(tf.path.as_ref()));
 }
 
 } // namespace
