@@ -453,11 +453,6 @@ void append_string_element(Array<u8>& out, Tag tag, Vr vr, StringRef s) {
         out, tag, vr, ByteRef(reinterpret_cast<const u8*>(s.data()), s.size()));
 }
 
-void append_u16_element(Array<u8>& out, Tag tag, u16 v) {
-    const u8 b[2] = {as<u8>(v & 0xFFu), as<u8>((v >> 8u) & 0xFFu)};
-    append_explicit_element(out, tag, Vr::Us, ByteRef(b, 2u));
-}
-
 void append_u32_element(Array<u8>& out, Tag tag, u32 v) {
     const u8 b[4] = {
         as<u8>(v & 0xFFu),
